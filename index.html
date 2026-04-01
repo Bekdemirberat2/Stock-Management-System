@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Management System</title>
+    <!-- Modern Sans-Serif Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- CANLI DUVAR KAĞIDI (TAM EKRAN OKYANUS SIVISI) -->
+    <div class="bg-animated">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+        <div class="blob blob4"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation (Sol Menü) -->
+        <nav class="sidebar">
+            <h2 class="sidebar-title">Menü</h2>
+            <ul class="nav-list">
+                <li class="nav-item active" data-view="home" id="nav-home">🏠 Ana Sayfa</li>
+                <li class="nav-item" data-view="add-stock" id="nav-add">➕ Stok Girişi</li>
+                <li class="nav-item" data-view="update-stock" id="nav-update">✏️ Stok Güncelleme</li>
+                
+                <!-- Stok Görüntüleme artık kendi başına bağımsız bir seçenek -->
+                <li class="nav-item" data-view="view-stock" id="nav-view">🔍 Stok Görüntüleme</li>
+                
+                <li class="nav-item danger-item" data-view="delete-stock" id="nav-delete">🗑️ Stok Silme</li>
+            </ul>
+            <div style="margin-top: auto; padding: 24px;">
+                <button id="theme-toggle" class="btn" style="width: 100%; border: 1px solid var(--border-color); background: transparent; color: var(--text-primary); box-shadow: none;">🌙 Karanlık Tema</button>
+            </div>
+        </nav>
+
+        <!-- Main Content (Ana Ekran) -->
+        <main class="main-content">
+            
+            <!-- Home Dashboard (Ana Ekran Görünümü) -->
+            <section id="view-home" class="view active-view">
+                <div class="hero-container">
+                    <h1 class="hero-title">STOCK MANAGEMENT SYSTEM</h1>
+                    <div class="hero-line"></div>
+                    <!-- You are welcome text -->
+                    <p class="hero-subtitle">You are welcome</p>
+                </div>
+            </section>
+
+            <!-- Stok Ekleme Görünümü -->
+            <section id="view-add-stock" class="view">
+                <div class="card">
+                    <h2>Mevcut Stoğa Ürün Girişi</h2>
+                    <form id="form-add-stock">
+                        <div class="form-group">
+                            <label>Sevkiyat Kodu</label>
+                            <input type="text" id="add-shipment-code" placeholder="Örn: 101" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stok Adı</label>
+                            <input type="text" id="add-name" placeholder="Ürün adı" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Miktar ve Birim</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="add-quantity" min="1" placeholder="Miktar" required style="flex: 2;">
+                                <select id="add-unit" required class="search-select" style="flex: 1;">
+                                    <option value="Adet">Adet</option>
+                                    <option value="Kilo">Kilo</option>
+                                    <option value="Litre">Litre</option>
+                                    <option value="Paket">Paket</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Toplam Fiyat (₺)</label>
+                            <input type="number" step="0.01" id="add-price" min="0.01" placeholder="Toplam fiyat" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tarih</label>
+                            <input type="date" id="add-date" required>
+                        </div>
+                        <p class="error-msg" id="msg-add-error"></p>
+                        <p class="success-msg" id="msg-add-success"></p>
+                        <button type="submit" class="btn primary-btn">Ürünü Kaydet</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Stok Güncelleme Görünümü -->
+            <section id="view-update-stock" class="view">
+                <div class="card">
+                    <h2>Kayıtlı Stok Detaylarını Yenile</h2>
+                    <form id="form-update-stock">
+                        <div class="form-group">
+                            <label>Güncellenecek Sevkiyat Kodu</label>
+                            <input type="text" id="update-shipment-code" placeholder="Mevcut Sevkiyat Kodu" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mevcut Ürün Adı</label>
+                            <input type="text" id="update-old-name" placeholder="Hangi ürünü güncelleyeceksiniz?" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Yeni Ürün Adı</label>
+                            <input type="text" id="update-name" placeholder="Değişmeyecekse aynı adı yazın" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Yeni Miktar ve Birim</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="update-quantity" min="1" placeholder="Miktar" required style="flex: 2;">
+                                <select id="update-unit" required class="search-select" style="flex: 1;">
+                                    <option value="Adet">Adet</option>
+                                    <option value="Kilo">Kilo</option>
+                                    <option value="Litre">Litre</option>
+                                    <option value="Paket">Paket</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Yeni Toplam Fiyat (₺)</label>
+                            <input type="number" step="0.01" id="update-price" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Yeni Tarih</label>
+                            <input type="date" id="update-date" required>
+                        </div>
+                        <p class="error-msg" id="msg-update-error"></p>
+                        <p class="success-msg" id="msg-update-success"></p>
+                        <button type="submit" class="btn primary-btn">Değişiklikleri Kaydet</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Stok Görüntüleme & Arama Görünümü -->
+            <section id="view-view-stock" class="view">
+                <div class="card">
+                    <h2 id="search-title">Tüm Stok Kayıtları</h2>
+                    
+                    <div class="search-bar" id="search-bar-container">
+                        <!-- Ayrıntılı arama dropdownu arama panelinin içine taşındı -->
+                        <select id="search-type-select" class="search-select">
+                            <option value="shipmentCode">Sevkiyat Koduna Göre</option>
+                            <option value="name">İsme Göre</option>
+                            <option value="date">Tarihe Göre</option>
+                        </select>
+                        <input type="number" id="search-input" placeholder="Arama metni girin...">
+                        <button id="btn-search" class="btn primary-btn">Kayıtlarda Ara</button>
+                    </div>
+
+                    <p class="error-msg" id="msg-search-error"></p>
+                    
+                    <div class="table-container">
+                        <table id="stock-table">
+                            <thead>
+                                <tr>
+                                    <th>Sevkiyat Kodu</th>
+                                    <th>Ürün Adı</th>
+                                    <th>Mevcut Miktar</th>
+                                    <th>Toplam Fiyat</th>
+                                    <th>Kayıt Tarihi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stock-table-body">
+                                <!-- Dinamik veriler (JavaScript ile doldurulacak) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stok Silme Görünümü -->
+            <section id="view-delete-stock" class="view">
+                <div class="card delete-card">
+                    <h2 class="danger-text">Sistemden Stok Kaydı Silme</h2>
+                    <form id="form-delete-stock">
+                        <div class="form-group">
+                            <label>Silinecek Ürünün Sevkiyat Kodu</label>
+                            <input type="text" id="delete-shipment-code" placeholder="Örn: 101" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Silinecek Ürün Adı</label>
+                            <input type="text" id="delete-name" placeholder="Geri alınamaz işlem!" required>
+                        </div>
+                        <p class="error-msg" id="msg-delete-error"></p>
+                        <p class="success-msg" id="msg-delete-success"></p>
+                        <button type="submit" class="btn danger-btn">Kalıcı Olarak Sil</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>

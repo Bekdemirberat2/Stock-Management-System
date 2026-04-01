@@ -1,0 +1,26 @@
+{
+  "123456_soğan": {
+    "shipmentCode": "123456",
+    "name": "Soğan",
+    "quantity": 20,
+    "unit": "Kilo",
+    "price": "6000.00",
+    "date": "2026-03-26"
+  },
+  "123456_mor lahana": {
+    "shipmentCode": "123456",
+    "name": "Mor Lahana",
+    "quantity": 20,
+    "unit": "Kilo",
+    "price": "10000.00",
+    "date": "2026-03-26"
+  },
+  "124567_piliç incik": {
+    "shipmentCode": "124567",
+    "name": "Piliç İncik",
+    "quantity": 50,
+    "unit": "Kilo",
+    "price": "15000.00",
+    "date": "2026-03-12"
+  }
+}
